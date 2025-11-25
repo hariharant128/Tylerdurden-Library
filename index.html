@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TylerDurden's Library</title>
+
+<style>
+/* ==== TARANTINO COLORS ==== */
+:root {
+  --tarantino-yellow: #f4d03f;
+  --yellow-dark: #c9a32b;
+  --dark: #0a0a0a;
+  --light-dark: #161616;
+  --gray: #aaa;
+  --white: #fff;
+  --radius: 10px;
+}
+
+/* ==== GLOBAL ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* ==== HEADER ==== */
+header {
+  margin-bottom: 30px;
+  border-left: 5px solid var(--tarantino-yellow);
+  padding-left: 12px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--tarantino-yellow);
+}
+
+header p {
+  color: var(--gray);
+  font-size: 0.93rem;
+  margin-top: 6px;
+}
+
+/* ==== FORM CARD ==== */
+.form-card {
+  background: var(--light-dark);
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px solid #222;
+  margin-bottom: 28px;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.form-group {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 0.82rem;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: var(--tarantino-yellow);
+}
+
+input, textarea, select {
+  background: #0f0f0f;
+  border: 1px solid #2c2c2c;
+  padding: 10px;
+  border-radius: var(--radius);
+  color: var(--white);
+  font-size: 0.85rem;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  height: 75px;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--tarantino-yellow);
+}
+
+/* ==== BUTTON ==== */
+button {
+  background: var(--tarantino-yellow);
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  color: var(--dark);
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: var(--yellow-dark);
+}
+
+/* ==== STATUS ==== */
+#formStatus {
+  font-size: 0.8rem;
+  margin-left: 10px;
+  font-weight: 600;
+}
+
+#formStatus.success { color: var(--tarantino-yellow); }
+#formStatus.error { color: #ff5858; }
+
+/* ==== SECTION TITLE ==== */
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: var(--tarantino-yellow);
+  letter-spacing: 1px;
+}
+
+/* ==== FILTER BAR ==== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filter-pill {
+  padding: 5px 12px;
+  border-radius: 25px;
+  border: 1px solid var(--tarantino-yellow);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.2s;
+  color: var(--tarantino-yellow);
+}
+
+.filter-pill:hover {
+  background: var(--yellow-dark);
+  color: var(--dark);
+}
+
+.filter-pill.active {
+  background: var(--tarantino-yellow);
+  color: var(--dark);
+}
+
+
+/* ==== ITEM GRID ==== */
+.items-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.item-card {
+  background: #131313;
+  border: 1px solid #2c2c2c;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  flex: 1 1 calc(33% - 16px);
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-card:hover {
+  border-color: var(--tarantino-yellow);
+  transform: translateY(-2px);
+  transition: 0.2s;
+}
+
+/* ==== TEXT STYLES ==== */
+.item-title {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.item-category {
+  font-size: 0.75rem;
+  border: 1px solid var(--tarantino-yellow);
+  padding: 2px 6px;
+  border-radius: 5px;
+  width: fit-content;
+  font-weight: 700;
+}
+
+.item-desc {
+  font-size: 0.83rem;
+  color: var(--gray);
+}
+
+.item-link {
+  color: var(--tarantino-yellow);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.item-link:hover {
+  text-decoration: underline;
+}
+
+.item-time {
+  color: var(--gray);
+  font-size: 0.72rem;
+}
+
+/* ==== EMPTY TEXT ==== */
+.empty-state {
+  color: var(--gray);
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+@media (max-width: 720px) {
+  .item-card { flex: 1 1 100%; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <header>
+    <h1>TylerDurden's Library</h1>
+    <p>A shared mindspace collecting meaningful links, reflecting how scattered ideas become collective wisdom.</p>
+  </header>
+
+  <section class="form-card">
+    <form id="linkForm">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="title" required placeholder="Enter title" />
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select id="category" required>
+            <option value="">Select...</option>
+            <option value="Book">Book</option>
+            <option value="Video">Video</option>
+            <option value="Blog">Blog</option>
+            <option value="Article">Article</option>
+            <option value="Person">Person</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>URL</label>
+        <input type="url" id="url" required placeholder="https://example.com" />
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="description" placeholder="Short description..."></textarea>
+      </div>
+
+      <button type="submit">Add to Library</button>
+      <span id="formStatus"></span>
+
+    </form>
+  </section>
+
+  <h2 class="section-title">Library Items</h2>
+  <div id="filters" class="filter-bar">
+  <span class="filter-pill active" data-filter="all">ALL</span>
+  <span class="filter-pill" data-filter="Book">BOOK</span>
+  <span class="filter-pill" data-filter="Video">VIDEO</span>
+  <span class="filter-pill" data-filter="Blog">BLOG</span>
+  <span class="filter-pill" data-filter="Article">ARTICLE</span>
+  <span class="filter-pill" data-filter="Person">PERSON</span>
+</div>
+
+  <div id="items" class="items-grid"></div>
+
+</div>
+
+<script>
+// 🔌 YOUR GOOGLE SCRIPT DEPLOY URL MUST BE PASTED HERE:
+const API_URL = "https://script.google.com/macros/s/AKfycbwfCa5dIDbJ0fN-a4mHqurcuFf3Owv1g3ux3GIftVzAWpYGWJ9gIMBVnlXNOXkk4LDHQA/exec";
+
+const form = document.getElementById("linkForm");
+const formStatus = document.getElementById("formStatus");
+const itemsContainer = document.getElementById("items");
+
+function setStatus(msg, type) {
+  formStatus.textContent = msg;
+  formStatus.className = type;
+}
+
+function formatDate(ts) {
+  return ts ? new Date(ts).toLocaleString() : "";
+}
+
+async function loadItems() {
+  itemsContainer.innerHTML = "<p class='empty-state'>Loading...</p>";
+  try {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+    allLibraryItems = data.data || [];
+
+    renderFilteredItems(); // Show filtered instantly
+
+  } catch {
+    itemsContainer.innerHTML = "<p class='empty-state'>Failed to load data.</p>";
+  }
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const title = document.getElementById("title").value.trim();
+  const url = document.getElementById("url").value.trim();
+  const category = document.getElementById("category").value.trim();
+  const description = document.getElementById("description").value.trim();
+
+  if (!title || !url || !category) {
+    return setStatus("Fill all required fields.", "error");
+  }
+
+  try {
+    setStatus("Saving...", "normal");
+
+    await fetch(API_URL, {
+      method: "POST",
+      body: JSON.stringify({ title, url, category, description })
+    });
+
+    setStatus("Saved!", "success");
+    form.reset();
+    loadItems();
+  } catch {
+    setStatus("Network error. Try again.", "error");
+  }
+});
+
+// Initial Load
+loadItems();
+
+// ===== FILTER FUNCTION =====
+let allLibraryItems = [];
+let activeFilter = "all";
+
+function renderFilteredItems() {
+  itemsContainer.innerHTML = "";
+
+  const filtered = activeFilter === "all"
+    ? allLibraryItems
+    : allLibraryItems.filter(item => item.category === activeFilter);
+
+  if (!filtered.length) {
+    itemsContainer.innerHTML = "<p class='empty-state'>No items in this category.</p>";
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "item-card";
+    card.innerHTML = `
+      <div class="item-title">${item.title}</div>
+      <div class="item-category">${item.category}</div>
+      <div class="item-desc">${item.description || "No description provided"}</div>
+      <a class="item-link" href="${item.url}" target="_blank">Visit →</a>
+      <div class="item-time">${formatDate(item.timestamp)}</div>
+    `;
+    itemsContainer.appendChild(card);
+  });
+}
+
+// ===== HOOK FILTER BUTTONS =====
+document.getElementById("filters").addEventListener("click", (e) => {
+  const pill = e.target.closest(".filter-pill");
+  if (!pill) return;
+
+  document.querySelectorAll(".filter-pill").forEach(btn => btn.classList.remove("active"));
+  pill.classList.add("active");
+
+  activeFilter = pill.getAttribute("data-filter");
+  renderFilteredItems();
+});
+
+</script>
+
+</body>
+</html>
